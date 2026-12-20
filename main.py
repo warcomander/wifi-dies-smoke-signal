@@ -33,6 +33,8 @@ def validate(text):
         raise ValueError("leading or trailing whitespace is not allowed")
     if "\n" in text or "\r" in text:
         raise ValueError("the entry must be exactly one line")
+    if "  " in text:
+        raise ValueError("single spaces only, so it reads cleanly aloud")
     if not text.endswith("."):
         raise ValueError("the entry must end with a full stop")
     lowered = text.lower()
